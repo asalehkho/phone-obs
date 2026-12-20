@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101b33"><title>قاب | ارسال دوربین</title>
+  <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+  <script type="module" src="/phone.js"></script>
+</head>
+<body class="phone">
+<main class="handset">
+  <header class="row">
+    <div class="brand"><img src="/mark.svg" alt="" width="36" height="36"><strong>قاب</strong></div>
+    <span class="signal" role="status" id="signal">دوربین خاموش</span>
+  </header>
+  <div class="viewfinder">
+    <video id="preview" muted autoplay playsinline hidden></video>
+    <div class="standby" id="idle"><strong>دوربین را انتخاب کن</strong></div>
+    <span id="clock" hidden dir="ltr">00:00</span>
+  </div>
+  <section class="controls">
+    <div class="row"><h1>دوربین گوشی</h1>
+      <select aria-label="کیفیت تصویر" dir="ltr" id="quality">
+        <option value="480">480p</option><option value="720" selected>720p</option><option value="1080">1080p</option>
+      </select>
+    </div>
+    <div class="lenses" role="group" aria-label="انتخاب دوربین">
+      <button data-facing="environment" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 7h3l2-3h6l2 3h3q2 0 2 2v9q0 2-2 2H4q-2 0-2-2V9q0-2 2-2Z"/><circle cx="12" cy="13" r="4"/></svg>پشت</button>
+      <button data-facing="user" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 8V5q0-2 2-2h3m8 0h3q2 0 2 2v3M3 16v3q0 2 2 2h3m8 0h3q2 0 2-2v-3M7 18q0-4 5-4t5 4"/><circle cx="12" cy="9" r="3"/></svg>سلفی</button>
+    </div>
+    <button id="action" class="primary"><span class="dot"></span><span id="label">شروع ارسال</span></button>
+    <p id="message" aria-live="polite">فقط تصویر فرستاده می‌شود. صفحه را باز نگه دار.</p>
+  </section>
+</main>
+</body></html>

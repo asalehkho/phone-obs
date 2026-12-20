@@ -1,0 +1,21 @@
+{
+  "name": "phone-obs",
+  "version": "1.0.0",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test --test-concurrency=6 tests/*.test.mjs",
+    "mcp": "node mcp.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/vazirmatn": "5.3.0",
+    "node-forge": "1.4.5",
+    "qrcode": "1.5.4",
+    "ws": "8.23.0"
+  }
+}

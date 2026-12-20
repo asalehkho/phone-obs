@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none">
+<defs>
+ <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" stroke="#7192cd" stroke-opacity=".23" stroke-width="2"/></pattern>
+ <pattern id="ticks" width="12" height="20" patternUnits="userSpaceOnUse"><path d="M0 10V20" stroke="#89a2ce" stroke-width="2"/></pattern>
+ <radialGradient id="depth"><stop stop-color="#203a6c"/><stop offset="1" stop-color="#0b162d"/></radialGradient>
+ <linearGradient id="ring" x2="1" y2="1"><stop stop-color="#87f2e1"/><stop offset="1" stop-color="#5176ff"/></linearGradient>
+ <g id="corner" stroke="#a8bfed" stroke-width="2.5"><path d="M32 64V32H64"/></g>
+ <g id="scale"><path stroke="#92aedc" stroke-width="2" d="M0 0V20M60 0V20M120 0V20M180 0V20M240 0V20M300 0V20M360 0V20"/><path fill="url(#ticks)" d="M0 0H360V20H0z"/></g>
+ <g id="axis" stroke="#7097dd"><path d="M75 270H282M678 270H885M120 258V282M840 258V282M180 264V276M780 264V276"/></g>
+</defs>
+<path fill="url(#depth)" d="M0 0H960V540H0z"/><path fill="url(#grid)" d="M0 0H960V540H0z"/>
+<g stroke="#86a4dc" stroke-opacity=".33">
+ <circle cx="480" cy="270" r="224" stroke-dasharray="2 7" stroke-width="3"/>
+ <circle cx="480" cy="270" r="187"/>
+ <path d="M315 105L645 435M315 435L645 105M480 46V97M480 443V494"/>
+</g>
+<circle fill="#112444" cx="480" cy="270" r="167"/>
+<use href="#axis"/><use href="#corner"/><use href="#corner" transform="translate(960) scale(-1 1)"/>
+<use href="#corner" transform="translate(0 540) scale(1 -1)"/><use href="#corner" transform="translate(960 540) scale(-1)"/>
+<use href="#scale" transform="translate(300 12)"/>
+<g transform="translate(357 481)">
+ <path fill="#d9e7ff" d="M0 0h34v13H0z"/><path fill="#ffda74" d="M36 0h34v13H36z"/><path fill="#77ebde" d="M72 0h34v13H72z"/><path fill="#76d797" d="M108 0h34v13h-34z"/><path fill="#ca8bfb" d="M144 0h34v13h-34z"/><path fill="#ff716c" d="M180 0h34v13h-34z"/><path fill="#597ffb" d="M216 0h34v13h-34z"/>
+</g>
+<g transform="translate(480 217)">
+ <circle r="65" fill="#1e3c70" stroke="#5b83d5" stroke-width="1.5"/>
+ <circle r="49" stroke="url(#ring)" stroke-width="11"/>
+ <circle r="28" fill="#081936"/><circle r="13" fill="#446fe7"/><circle cx="-11" cy="-11" r="7" fill="#9cf9df"/>
+ <path d="M-78 0h19M59 0h19M0-78v19M0 59v19" stroke="#c4dcff" stroke-width="2.7"/>
+</g>
+</svg>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>قاب | دوربین گوشی در OBS</title>
+  <link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css">
+  <script type="module" src="/desk.js"></script>
+</head>
+<body class="desk">
+<header class="wrap top">
+  <div class="brand"><img src="/mark.svg" alt="" width="44" height="44"><strong>قاب</strong><span>دوربین گوشی در OBS</span></div>
+  <div class="row"><button class="plain" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4.1 2c-1 .6-1.6.9-1.6 2m0 3h.01"/></svg>راهنما</button>
+  <button class="plain" id="power" aria-label="خاموش کردن سایت" title="خاموش کردن سایت"><svg viewBox="0 0 24 24"><path d="M12 2v10M6.5 5.2a9 9 0 1 0 11 0"/></svg></button></div>
+</header>
+<main class="wrap console">
+  <section class="pair">
+    <h1>اتصال گوشی</h1>
+    <p>گوشی را به همین شبکه وصل کن و کد را با دوربین گوشی بگیر.</p>
+    <img class="qr" src="/qr.svg" alt="کد باز کردن صفحهٔ دوربین روی گوشی" width="204" height="204">
+    <button class="linkcopy" data-copy="mobile" title="کپی نشانی گوشی"><bdi id="mobile" dir="ltr"></bdi><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H5q-2 0-2 2v9a2 2 0 0 0 2 2"/></svg></button>
+    <div class="first">
+      <strong>بار اول با آیفون؟</strong>
+      <p>اول گواهی این رایانه را روی گوشی نصب کن.</p>
+      <button id="install" class="secondary">راه‌اندازی آیفون<svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button>
+    </div>
+  </section>
+  <section class="monitor">
+    <div class="row heading">
+      <h2>پیش‌نمایش</h2>
+      <span class="signal" id="signal" role="status">در حال اتصال</span>
+    </div>
+    <div class="screen" id="screen">
+      <div class="standby" id="standby"><strong id="empty">منتظر تصویر گوشی</strong></div>
+      <canvas hidden id="feed" aria-label="تصویر زندهٔ دوربین"></canvas>
+    </div>
+    <div class="row meta">
+      <span id="receivers">در انتظار گیرندهٔ OBS</span>
+      <button class="plain" id="lock" disabled><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span>قفل ورودی</span></button>
+    </div>
+    <div class="output">
+      <div class="row"><h2>خروجی OBS</h2>
+        <a id="drag" draggable="true" target="_blank" rel="noopener" title="با کلیک، خروجی را در زبانهٔ تازه می‌بینی">
+          <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="16" cy="19" r="2"/></svg>بکش داخل OBS
+        </a>
+      </div>
+      <p>در <bdi>Sources</bdi> یک منبع <bdi>Browser</bdi> اضافه کن و این نشانی را در <bdi>URL</bdi> بگذار.</p>
+      <div class="copybar">
+        <input id="url" aria-label="نشانی خروجی OBS" dir="ltr" readonly>
+        <button data-copy="url" class="primary"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H5q-2 0-2 2v9a2 2 0 0 0 2 2"/></svg>کپی نشانی</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="wrap row"><span>فقط در شبکهٔ محلی مورداعتماد استفاده کن.</span><span>بدون صدا و ذخیرهٔ تصویر</span></footer>
+<dialog id="guide">
+  <div class="row"><h2 id="title">راهنما</h2><button class="plain" id="close" aria-label="بستن"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <div id="setup">
+    <p>این کار برای فعال شدن دوربین در Safari است. فقط روی شبکهٔ مورداعتماد انجامش بده.</p>
+    <div class="cert">
+      <img src="/setup.svg" width="164" height="164" alt="کد دریافت گواهی عمومی این رایانه">
+      <div><strong>۱. کد گواهی را اسکن کن</strong><p>دانلود را با <bdi>Allow</bdi> تأیید کن. در <bdi>Settings → Profile Downloaded</bdi> جزئیات گواهی را ببین.</p>
+      <bdi dir="ltr" id="certUrl"></bdi></div>
+    </div>
+    <strong>۲. پیش از نصب، نام و اثر انگشت را تطبیق بده</strong>
+    <div dir="ltr" class="hash"><b id="name"></b><br>SHA-256<br><span id="fingerprint"></span></div>
+    <p>فقط اگر همهٔ رقم‌ها و حروف یکی بودند، <bdi>Install</bdi> را بزن. اگر نتوانستی مقایسه کنی نصب نکن.</p>
+    <strong>۳. اعتماد به همین گواهی را روشن کن</strong>
+    <p dir="ltr">Settings → General → About → Certificate Trust Settings</p>
+    <p>حالا کد صفحهٔ اصلی را با Safari باز کن و به دوربین اجازه بده.</p>
+    <button class="primary" id="back">بازگشت به کد گوشی</button>
+  </div>
+  <div id="article" hidden></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+<dialog id="shutdown" aria-labelledby="shutdownTitle">
+  <h2 id="shutdownTitle">سایت را خاموش می‌کنی؟</h2>
+  <p id="shutdownText">تصویر گوشی قطع می‌شود. برای اجرای دوباره، فایل <bdi>start.cmd</bdi> را باز کن.</p>
+  <div class="row" id="powerButtons"><button id="cancel" class="secondary">انصراف</button><button id="confirm" class="primary">خاموش کردن</button></div>
+</dialog>
+</body></html>
